@@ -1,0 +1,24 @@
+{
+  "reports": 220,
+  "metric_records": 965,
+  "record_types": {
+    "full": 526,
+    "aggregate": 439
+  },
+  "skipped": [],
+  "groups": {
+    "asr-oracle": 1,
+    "native-visual-intelligence": 1,
+    "open-vocab-tta": 3,
+    "physical-latent-tta": 60,
+    "spatial-skill-acquisition": 266,
+    "sr-frequency-audit": 1,
+    "visual-computation-screen": 1,
+    "visual-knowledge-composition": 3,
+    "visual-relation-pilots": 32,
+    "visual-test-time-reasoning": 1,
+    "visual-witness": 10,
+    "wmreward-reproduction": 586
+  },
+  "overnight_report_linked_files": 192
+}

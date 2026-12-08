@@ -1,0 +1,27 @@
+{
+  "capture": "60d22e2e3715a2bcb0e6160c936e827e3b70628ff12d536b231cece4324e2948",
+  "videos": 12,
+  "frames": 288,
+  "comparisons": {
+    "0": {
+      "L8": {
+        "max_abs": 0.0,
+        "exact": true
+      },
+      "L32": {
+        "max_abs": 0.0,
+        "exact": true
+      }
+    },
+    "474": {
+      "L8": {
+        "max_abs": 0.0,
+        "exact": true
+      },
+      "L32": {
+        "max_abs": 0.0,
+        "exact": true
+      }
+    }
+  }
+}

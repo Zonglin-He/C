@@ -1,0 +1,24 @@
+# VPRL visual test-time reasoning on Maze
+
+Official sources: [Visual Planning release](https://github.com/yix8/VisualPlanning/tree/081e67ca6926318623a73b279d45cf0f7dc2b8fa), [VPRL-7B-Maze](https://huggingface.co/yixu1/VPRL-7B-Maze/tree/d410b302c9b94aef5b6a1c5a9a598483de5f2b6b), [decoder checkpoint linked by the release](https://huggingface.co/Emma02/vqvae_ckpts/tree/e4b5f5f83d9588ed52b6d1b65b91262f9f2d804b), [decoder implementation](https://github.com/ytongbai/LVM/tree/b6de939ef0eb1ee6593445a7f5268145f338749b/evaluation/vqlm_demo).
+
+## Data and frozen model
+
+- All 180 inputs are drawn from the 1,000 published Maze test rows, with 5 smoke, 8 development, and 32 confirmation scenes at each of four grid sizes. The sets contain distinct exact maze layouts across all three splits. The [audit](data-audit.json) records exact layout and visual prompt overlap with the public SFT training file. Some 3×3 test layouts also appear with different prompts in that file.
+- The checkpoint is the published task-posttrained VPRL-7B-Maze Llama model in BF16. The visual codec is the Muse VQGAN specified by the public project. It decodes a 16×16 grid of 8,192-way visual codes into a 256×256 image. Neither model is updated.
+- The native 20-scene check uses the public evaluator's generation settings, rolling 256-token input, greedy output, and path-length horizon from the metadata. The gold horizon is used to replicate the published evaluator here. In the budget experiment the policy receives only input visual tokens, and its base horizon is six images for every scene.
+
+## Methods and budgets
+
+- One six-frame greedy prefix is common to the budget arms. Native ends there. Longer continues the same path greedily.
+- Independent Best-of-N samples subsequent full paths from the starting image. Fixed branching samples from frame three. Random rollback samples a frame uniformly among anchors 0–5. Adaptive ranks the base trajectory for revision using entropy on changed tokens, repeats and visually stationary transitions, and disagreement from earlier sampled successors when available. The development split also checks an entropy-only rule.
+- A new continuation costs six newly generated frames. Low, medium, and high budgets allow 12, 18, and 24 generated frames per method, including the greedy prefix. Prior complete frames are reused at the chosen anchor. Baselines share the same fixed stochastic token sampler and per-scene per-attempt random draws. Independent resampling also reuses the root image KV cache. The native architecture resets the context at every full image, so KV reuse applies to the 255-token prefill immediately before the first generated token at an anchor.
+- All budget arms share one answer selector. Its development options are average model log probability and a visual score using the colored agent, flag and trophy in decoded images along with model log probability. No layout, path distance, goal coordinates from metadata, or environment transition validator is available to the selector or rollback policy. These are used offline for metrics only.
+- The three tier outputs are cumulative. All completed candidate prefixes available at each tier can be selected. Each method counts the same generated tokens per tier. We additionally replay each tier using the minimum actual forward-token cost among methods for that scene as a common cap. Only already-computed complete image prefixes are eligible in replay.
+
+## Metrics and decision
+
+- Task success is reaching the target within a continuously legal prefix of the delivered plan. The official exact-match criterion additionally requires reaching the goal at the official optimal step, with legal moves up to that step. We also report exact annotated path and exact first predicted code frame.
+- Progress is the fraction of gold geodesic distance closed by the closest state on the legal prefix. Valid transitions are the fraction of moves recognized as legal in the delivered sequence. Recovery conditions on a shared base trajectory that encountered an invalid transition before reaching the goal. Oracle pass is the presence of a legal path among the generated candidates irrespective of the chosen answer and is post hoc.
+- Generated visual tokens, prefill and verification work, padding, cache hits, apportioned batched wall time, and peak allocated GPU memory are logged. Forward-token cost includes speculative draft verifications rejected by the target model, as well as batch padding.
+- Confidence intervals bootstrap paired outcomes within grid size. The primary tier is 18 frames and the comparison in each resample uses the strongest equal-budget baseline. The project gate requires at least +5 percentage points and a positive paired 95% lower bound at this tier and at one other tier under both output-token and forward-token budgets. Only a passing Maze gate opens FrozenLake and MiniBehavior.

@@ -1,0 +1,9 @@
+{
+  "predictions": "0945969b3c1bbc0f74f0fcd6f0adf1d7ed3e3e6e9f54f1c8b0fabae8123cb947",
+  "scene": "7",
+  "videos": 4,
+  "frames": 104,
+  "exact_pixels": true,
+  "maximum_difference": 0.0,
+  "group_probabilities_preserved": true
+}
