@@ -10,6 +10,8 @@
 
 [完整方法和实验总报告](experiments/Vision-to-Intelligence-overnight-2026-12-08.md)
 
+[最新实验报告索引](experiments/latest-reports-2026-12-08.md)汇总本轮新增的 33 份报告。
+
 ## 公开数据上的主要结果
 
 | 数据与任务 | 原生预测或基线 | 加入视觉证据 | 原报告 |
@@ -26,7 +28,7 @@
 
 ## 浏览结果和复现
 
-- [实验目录](experiments)保留原目录结构，收录 **220 份 Markdown**，涵盖主线结果、负结果、实现审计和复现说明。
+- [实验目录](experiments)保留原目录结构，收录 **253 份实验报告与说明**，涵盖主线结果、负结果、实现审计和复现说明。
 - [结构化结果](result-tables)包含 **965 条评估记录**，按实验方向保存为压缩 JSONL。每行包含源文件相对路径 source、记录类型 view 与结果 data。其中 **526 条**保留完整评估 JSON，**439 条**为汇总。各方向数量见[归档索引](archive-index.json)。
 - [Physion++ 读出与频带实验](experiments/wmreward-reproduction/spectral-utilization/protocol.md)、[GS Physics 实拍结果](experiments/wmreward-reproduction/spectral-utilization/adaptation/dynamics/transfer/metric/gs-dense-hypothesis.md)、[IntPhys 2 示范与修订](experiments/physical-latent-tta/continuity-witness/visual-graph/temporal-state/obstacle-motion/experience/report.md)。
 
